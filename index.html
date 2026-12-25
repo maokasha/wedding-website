@@ -4,65 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Ali & Nur Shafeeqah</title>
-<meta name="claude:search" content="A wedding invitation website with separate pages for the ceremony, the livestream and the dinner, plus a gifts page with transfer details and copy buttons. Lavender watercolour flowers, gold rings and a script font frame each page like a printed invitation card. Also called a wedding site or e-invite.">
+<meta name="claude:search" content="A wedding invitation website on one page: welcome, ceremony, livestream and dinner details, plus a wedding gifts tab with transfer details and copy buttons. Bright lavender flowers, gold rings, a calligraphy bismillah and a script font, styled like the printed invitation cards. Also called a wedding site or e-invite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;700&family=Amiri:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
- --bg:light-dark(#f4f0f8,#1d1724);
- --card:light-dark(#ffffff,#2a2232);
- --ink:light-dark(#4e4449,#ece4f2);
- --soft:light-dark(#7d7280,#b9adc2);
- --plum:light-dark(#7b629a,#c3a9e6);
- --gold:#d4bc68;
- --wash:light-dark(#e6dcf0,#342a3f);
- --line:light-dark(#e7dfee,#43384d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+ --bg:light-dark(#fbf8ff,#1f1828);
+ --card:light-dark(#ffffff,#2b2236);
+ --ink:light-dark(#3f3448,#f1e9f8);
+ --soft:light-dark(#6f6479,#c4b8cf);
+ --plum:light-dark(#8455c8,#cdb0f5);
+ --plum-ink:light-dark(#ffffff,#21182a);
+ --gold:light-dark(#d9b23c,#e6c75e);
+ --wash:light-dark(#f1e7ff,#382c46);
+ --line:light-dark(#ebe0f8,#4a3d59);
+ --tint:light-dark(#f7f1ff,#30263c)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,"Segoe UI",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 a{color:var(--plum)}
-.stage{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(56px,9vw,110px) max(16px,4vw)}
-.flora{position:fixed;pointer-events:none;width:clamp(170px,32vw,360px);height:auto;z-index:0}
-.f1{top:-30px;left:-40px}.f2{top:-40px;right:-50px;transform:scaleX(-1) rotate(10deg)}
+
+/* tabs */
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:center;padding:12px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px -12px rgb(120 70 190/.35)}
+.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap}
+.tabs a[aria-current=page]{background:var(--plum);color:var(--plum-ink)}
+.sub{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.sub a{text-decoration:none;color:var(--plum);font-weight:500;padding:6px 2px;display:inline-block}
+
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px;padding:clamp(28px,6vw,64px) max(16px,4vw) clamp(56px,9vw,110px)}
+.flora{position:fixed;pointer-events:none;width:clamp(160px,30vw,350px);height:auto;z-index:0}
+.f1{top:20px;left:-40px}.f2{top:10px;right:-50px;transform:scaleX(-1) rotate(10deg)}
 .f3{bottom:-50px;left:-50px;transform:scaleY(-1) rotate(-6deg)}.f4{bottom:-40px;right:-40px;transform:rotate(180deg)}
-.card{position:relative;z-index:1;width:100%;max-width:560px;background:var(--card);border-radius:6px;padding:clamp(32px,6vw,56px) clamp(20px,6vw,52px);text-align:center;box-shadow:0 20px 60px -30px rgb(80 50 110/.45);border:1px solid var(--line)}
-.card:before{content:"";position:absolute;inset:10px;border:1px solid var(--gold);border-radius:3px;opacity:.55;pointer-events:none}
-.bism{font:28px/1.4 Amiri,serif;color:var(--plum);margin:0 0 6px}
-.lead{margin:0;letter-spacing:.04em;color:var(--ink)}
+
+.card{position:relative;z-index:1;width:100%;max-width:580px;background:var(--card);border-radius:8px;padding:clamp(30px,6vw,52px) clamp(20px,6vw,52px);text-align:center;box-shadow:0 22px 60px -30px rgb(120 70 190/.45);border:1px solid var(--line)}
+.card:before{content:"";position:absolute;inset:10px;border:1px solid var(--gold);border-radius:4px;opacity:.7;pointer-events:none}
+.bism{width:min(190px,56%);aspect-ratio:850/496;margin:0 auto 10px;background:var(--plum);-webkit-mask:url(bismillah.png) center/contain no-repeat;mask:url(bismillah.png) center/contain no-repeat}
+.lead{margin:0;letter-spacing:.04em}
 .rings{width:min(250px,70%);margin:14px auto 6px;position:relative;aspect-ratio:1}
 .rings svg{width:100%;height:100%;display:block}
 .names{position:absolute;inset:0;display:grid;place-content:center;font:clamp(34px,8vw,46px)/1.05 "Great Vibes",cursive;color:var(--ink)}
 .names i{font-style:normal;color:var(--plum);font-size:.7em;line-height:1.2}
-h1{font:clamp(36px,8vw,50px)/1.05 "Great Vibes",cursive;color:var(--plum);margin:6px 0 4px;font-weight:400}
-.date{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:18px 0 6px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--plum);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:4px 14px;margin:0 0 6px}
+h1,h2{font:clamp(36px,8vw,50px)/1.05 "Great Vibes",cursive;color:var(--plum);margin:6px 0 4px;font-weight:400}
+.date{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:16px 0 6px}
 .date .side{border-block:2px solid var(--gold);padding:6px 0;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
 .date .mid{display:grid;line-height:1.1}
 .date .mid small{font-size:15px;letter-spacing:.06em;text-transform:uppercase}
 .date .mid b{font-size:48px;font-weight:400;color:var(--plum)}
-.place{margin:18px 0 4px}
+.place{margin:16px 0 4px}
 .place b{display:block;font-size:17px}
 .zones{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
-.zones li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.zones li{border:1px solid var(--line);background:var(--tint);border-radius:999px;padding:6px 14px;font-size:14px}
 .zones li b{color:var(--plum);font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--plum);color:var(--card);font:500 15px Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--plum);color:var(--plum-ink);font:500 15px Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer;letter-spacing:.02em}
 .btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
 .btn:focus-visible,.copy:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.note{max-width:44ch;margin:14px auto 0;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.note{max-width:44ch;margin:14px auto 0}
 .small{font-size:14px;color:var(--soft)}
-.orn{display:block;width:120px;margin:18px auto;color:var(--gold)}
+.orn{display:block;width:120px;margin:16px auto;color:var(--gold)}
 .acc{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;text-align:start}
-.acc li{border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.acc li{border:1px solid var(--line);background:var(--tint);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
 .acc .where{grid-column:1/-1;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--plum);font-weight:700}
 .acc .how{grid-column:1/-1;font-size:14px;color:var(--soft)}
 .acc .val{font-weight:500;font-size:16px;overflow-wrap:anywhere}
-.copy{min-height:44px;min-width:72px;border-radius:999px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);font:500 14px Montserrat,sans-serif;cursor:pointer}
-.copy.done{background:var(--plum);color:var(--card)}
-.view{display:none}.view.on{display:block}
-.count{margin-top:18px;font-size:14px;color:var(--soft)}
-@media(prefers-reduced-motion:no-preference){.view.on{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+.copy{min-height:44px;min-width:72px;border-radius:999px;border:1.5px solid var(--plum);background:var(--card);color:var(--plum);font:500 14px Montserrat,sans-serif;cursor:pointer}
+.copy.done{background:var(--plum);color:var(--plum-ink)}
+.count{margin-top:14px;font-size:14px;color:var(--soft)}
+.tab{display:none;width:100%;grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px}.tab.on{display:grid}
+@media(prefers-reduced-motion:no-preference){.tab.on{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
@@ -71,34 +85,34 @@ h1{font:clamp(36px,8vw,50px)/1.05 "Great Vibes",cursive;color:var(--plum);margin
  <defs>
   <symbol id="petal5" viewBox="-50 -50 100 100">
    <g>
-    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#b9a3dc"/>
-    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#9a7fc6" transform="rotate(72)"/>
-    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#b9a3dc" transform="rotate(144)"/>
-    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#a88ed2" transform="rotate(216)"/>
-    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#c8b6e6" transform="rotate(288)"/>
-    <ellipse cx="0" cy="-30" rx="6" ry="12" fill="#e3d8f3" opacity=".7"/>
-    <circle r="9" fill="#6f4f9a"/><circle r="4" cx="-2" cy="-2" fill="#d4bc68"/>
+    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#c6a8f2"/>
+    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#a57ae6" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#c6a8f2" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#b48ff0" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-24" rx="17" ry="25" fill="#dcc8fa" transform="rotate(288)"/>
+    <ellipse cx="0" cy="-30" rx="6" ry="12" fill="#f0e7ff" opacity=".8"/>
+    <circle r="9" fill="#7a4cc0"/><circle r="4" cx="-2" cy="-2" fill="#e6c34a"/>
    </g>
   </symbol>
   <symbol id="rose" viewBox="-50 -50 100 100">
-   <circle r="44" fill="#8f73bd"/>
-   <circle r="34" cx="3" cy="-3" fill="#a48ad0"/>
-   <path d="M-30 6c8-26 52-30 58-2-14-12-40-14-58 2z" fill="#7a5ea8"/>
-   <circle r="22" cx="4" cy="-6" fill="#b9a3dc"/>
-   <path d="M-12-4c4-14 26-16 30-2-8-7-22-8-30 2z" fill="#8f73bd"/>
-   <circle r="9" cx="5" cy="-8" fill="#cbbbe8"/>
-   <path d="M-40 20c20 18 62 16 82-6-22 30-70 30-82 6z" fill="#6c5296" opacity=".6"/>
+   <circle r="44" fill="#9a6be0"/>
+   <circle r="34" cx="3" cy="-3" fill="#b18af0"/>
+   <path d="M-30 6c8-26 52-30 58-2-14-12-40-14-58 2z" fill="#8659cf"/>
+   <circle r="22" cx="4" cy="-6" fill="#c8a9f6"/>
+   <path d="M-12-4c4-14 26-16 30-2-8-7-22-8-30 2z" fill="#9a6be0"/>
+   <circle r="9" cx="5" cy="-8" fill="#e2d1fb"/>
+   <path d="M-40 20c20 18 62 16 82-6-22 30-70 30-82 6z" fill="#7444bd" opacity=".55"/>
   </symbol>
   <symbol id="pink" viewBox="-50 -50 100 100">
-   <ellipse cx="0" cy="-22" rx="15" ry="22" fill="#e7a9cf"/>
-   <ellipse cx="0" cy="-22" rx="15" ry="22" fill="#d98abd" transform="rotate(90)"/>
-   <ellipse cx="0" cy="-22" rx="15" ry="22" fill="#e7a9cf" transform="rotate(180)"/>
-   <ellipse cx="0" cy="-22" rx="15" ry="22" fill="#f0c2de" transform="rotate(270)"/>
-   <circle r="7" fill="#b0568e"/>
+   <ellipse cx="0" cy="-22" rx="15" ry="22" fill="#f6a6d6"/>
+   <ellipse cx="0" cy="-22" rx="15" ry="22" fill="#ee86c4" transform="rotate(90)"/>
+   <ellipse cx="0" cy="-22" rx="15" ry="22" fill="#f6a6d6" transform="rotate(180)"/>
+   <ellipse cx="0" cy="-22" rx="15" ry="22" fill="#fbc6e5" transform="rotate(270)"/>
+   <circle r="7" fill="#c9479a"/>
   </symbol>
   <symbol id="leaf" viewBox="-10 -50 20 100">
-   <path d="M0 50C-12 20-12-20 0-50 12-20 12 20 0 50z" fill="#9db58e"/>
-   <path d="M0 48V-46" stroke="#7d9670" stroke-width="1.2"/>
+   <path d="M0 50C-12 20-12-20 0-50 12-20 12 20 0 50z" fill="#9fcb8a"/>
+   <path d="M0 48V-46" stroke="#76a463" stroke-width="1.2"/>
   </symbol>
   <symbol id="cluster" viewBox="0 0 360 360">
    <circle cx="120" cy="110" r="120" fill="var(--wash)" opacity=".9"/>
@@ -111,8 +125,8 @@ h1{font:clamp(36px,8vw,50px)/1.05 "Great Vibes",cursive;color:var(--plum);margin
    <use href="#pink" x="120" y="120" width="70" height="70"/>
    <use href="#petal5" x="10" y="160" width="70" height="70"/>
    <use href="#petal5" x="230" y="70" width="44" height="44" transform="rotate(40 252 92)"/>
-   <circle cx="250" cy="150" r="5" fill="#b9a3dc"/><circle cx="268" cy="132" r="4" fill="#cbbbe8"/>
-   <circle cx="60" cy="250" r="5" fill="#b9a3dc"/><circle cx="82" cy="266" r="3.5" fill="#cbbbe8"/>
+   <circle cx="250" cy="150" r="5" fill="#c6a8f2"/><circle cx="268" cy="132" r="4" fill="#dcc8fa"/>
+   <circle cx="60" cy="250" r="5" fill="#c6a8f2"/><circle cx="82" cy="266" r="3.5" fill="#f6a6d6"/>
   </symbol>
  </defs>
 </svg>
@@ -122,109 +136,111 @@ h1{font:clamp(36px,8vw,50px)/1.05 "Great Vibes",cursive;color:var(--plum);margin
 <svg class="flora f3" viewBox="0 0 360 360" aria-hidden="true"><use href="#cluster"/></svg>
 <svg class="flora f4" viewBox="0 0 360 360" aria-hidden="true"><use href="#cluster"/></svg>
 
+<header class="top">
+ <nav class="tabs" aria-label="Pages">
+  <a href="#" data-tab="wedding">Our wedding</a>
+  <a href="#gifts" data-tab="gifts">Wedding gifts</a>
+ </nav>
+</header>
+
 <main class="stage">
 
- <!-- Welcome (no hash) -->
- <article class="card view" id="v-home">
-  <p class="bism" lang="ar">بسم الله الرحمن الرحيم</p>
-  <div class="rings" data-rings></div>
-  <p class="lead">Saturday 23 January 2027</p>
-  <svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6h48M72 6h48" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-  <p class="note">Welcome, and thank you for being part of our story. With gratitude to Allah and with our families' blessing, we are so happy to begin our married life surrounded by the people we love, near and far.</p>
-  <p class="note small">Your invitation card has everything you need for the day. Scan its QR code to find your details here.</p>
+ <!-- All the invitations -->
+ <div class="tab" id="t-wedding">
+
+  <article class="card">
+   <div class="bism" role="img" aria-label="Bismillah ir-Rahman ir-Rahim" lang="ar"></div>
+   <p class="lead">Please join us to celebrate the marriage of</p>
+   <div class="rings" data-rings></div>
+   <p class="lead">Saturday 23 January 2027</p>
+   <svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6h48M72 6h48" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+   <p class="note">Welcome, and thank you for being part of our story. With gratitude to Allah and with our families' blessing, we are so happy to begin our married life surrounded by the people we love, near and far.</p>
+   <ul class="sub" aria-label="On this page">
+    <li><a href="#ceremony">Ceremony</a></li><li><a href="#livestream">Watch online</a></li><li><a href="#dinner">Dinner</a></li><li><a href="#gifts">Wedding gifts</a></li>
+   </ul>
+   <p class="count" data-count></p>
+  </article>
+
+  <section class="card" id="ceremony">
+   <p class="kicker">The ceremony</p>
+   <h2>Join us in person</h2>
+   <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 2pm</span></div>
+   <div class="place"><b>Château de la Rochette</b>127 Boulevard Paul Langevin<br>38600 Fontaine, France</div>
+   <div class="actions">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chateau+de+la+Rochette+127+Boulevard+Paul+Langevin+38600+Fontaine+France" target="_blank" rel="noopener">Open in Google Maps</a>
+   </div>
+  </section>
+
+  <section class="card" id="livestream">
+   <p class="kicker">The livestream</p>
+   <h2>Join us online</h2>
+   <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">Online</span></div>
+   <ul class="zones">
+    <li><b>2pm</b> France</li><li><b>3pm</b> Lebanon</li><li><b>4pm</b> Saudi Arabia</li><li><b>9pm</b> Singapore</li>
+   </ul>
+   <div class="actions">
+    <a class="btn" href="https://meet.google.com/wsx-tvda-jwb" target="_blank" rel="noopener">Join the livestream</a>
+   </div>
+   <p class="note small">Google Meet: meet.google.com/wsx-tvda-jwb<br>Open the link a few minutes early. It works in a browser or the Google Meet app.</p>
+  </section>
+
+  <section class="card" id="dinner">
+   <p class="kicker">The dinner</p>
+   <h2>Join us for dinner</h2>
+   <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 8pm</span></div>
+   <div class="place"><b>Restaurant Bayrout</b>10 rue Marcel Porte<br>38100 Grenoble, France</div>
+   <div class="actions">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Bayrout+10+rue+Marcel+Porte+38100+Grenoble" target="_blank" rel="noopener">Open in Google Maps</a>
+   </div>
+   <p class="note small">RSVP: +33 7 46 52 04 19</p>
+  </section>
+
   <div class="actions"><a class="btn" href="#gifts">Wedding gifts</a></div>
- </article>
-
- <!-- Ceremony (card 1) -->
- <article class="card view" id="v-ceremony">
-  <p class="bism" lang="ar">بسم الله الرحمن الرحيم</p>
-  <p class="lead">Please join us to celebrate the marriage of</p>
-  <div class="rings" data-rings></div>
-  <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 2pm</span></div>
-  <div class="place"><b>Château de la Rochette</b>127 Boulevard Paul Langevin<br>38600 Fontaine, France</div>
-  <div class="actions">
-   <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chateau+de+la+Rochette+127+Boulevard+Paul+Langevin+38600+Fontaine+France" target="_blank" rel="noopener">Open in Google Maps</a>
-   <a class="btn ghost" href="#gifts">Wedding gifts</a>
-  </div>
-  <p class="note small">We can't wait to celebrate with you.</p>
-  <p class="count" data-count></p>
- </article>
-
- <!-- Livestream (card 2) -->
- <article class="card view" id="v-livestream">
-  <p class="bism" lang="ar">بسم الله الرحمن الرحيم</p>
-  <p class="lead">Please join us online to celebrate the marriage of</p>
-  <div class="rings" data-rings></div>
-  <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">Online</span></div>
-  <ul class="zones">
-   <li><b>2pm</b> France</li><li><b>3pm</b> Lebanon</li><li><b>4pm</b> Saudi Arabia</li><li><b>9pm</b> Singapore</li>
-  </ul>
-  <div class="actions">
-   <a class="btn" href="https://meet.google.com/wsx-tvda-jwb" target="_blank" rel="noopener">Join the livestream</a>
-   <a class="btn ghost" href="#gifts">Wedding gifts</a>
-  </div>
-  <p class="note small">Google Meet: meet.google.com/wsx-tvda-jwb<br>Open the link a few minutes early. It works in a browser or the Google Meet app.</p>
-  <p class="count" data-count></p>
- </article>
-
- <!-- Dinner (card 3) -->
- <article class="card view" id="v-dinner">
-  <p class="bism" lang="ar">بسم الله الرحمن الرحيم</p>
-  <p class="lead">Please join us for dinner to celebrate the marriage of</p>
-  <div class="rings" data-rings></div>
-  <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 8pm</span></div>
-  <div class="place"><b>Restaurant Bayrout</b>10 rue Marcel Porte<br>38100 Grenoble, France</div>
-  <div class="actions">
-   <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Bayrout+10+rue+Marcel+Porte+38100+Grenoble" target="_blank" rel="noopener">Open in Google Maps</a>
-   <a class="btn ghost" href="#gifts">Wedding gifts</a>
-  </div>
-  <p class="note small">RSVP: +33 7 46 52 04 19</p>
-  <p class="count" data-count></p>
- </article>
+ </div>
 
  <!-- Gifts -->
- <article class="card view" id="v-gifts">
-  <h1>Wedding gifts</h1>
-  <p class="note">Your presence on our special day is the greatest gift of all. For those who have kindly asked, should you wish to send a gift, our details are below.</p>
-  <ul class="acc">
-   <li><span class="where">Lebanon</span><span class="val">+961 71 309 813</span><button class="copy" data-v="+96171309813" type="button">Copy</button><span class="how">Whish Money</span></li>
-   <li><span class="where">Europe</span><span class="val">FR76 2823 3000 0192 9473 6333 174</span><button class="copy" data-v="FR7628233000019294736333174" type="button">Copy</button><span class="how">IBAN · Revolut joint account<br>Account holder: M OKASHA &amp; N Binte Mohd Abdullah</span></li>
-   <li><span class="where">Singapore</span><span class="val">+65 8278 8744</span><button class="copy" data-v="+6582788744" type="button">Copy</button><span class="how">PayNow</span></li>
-  </ul>
-  <p class="note small">Thank you for your kindness and your prayers.</p>
-  <div class="actions"><a class="btn ghost" href="#" data-back>Back to my invitation</a></div>
- </article>
+ <div class="tab" id="t-gifts">
+  <article class="card">
+   <div class="bism" role="img" aria-label="Bismillah ir-Rahman ir-Rahim" lang="ar"></div>
+   <h1>Wedding gifts</h1>
+   <p class="note">Your presence on our special day is the greatest gift of all. For those who have kindly asked, should you wish to send a gift, our details are below.</p>
+   <ul class="acc">
+    <li><span class="where">Lebanon</span><span class="val">+961 71 309 813</span><button class="copy" data-v="+96171309813" type="button">Copy</button><span class="how">Whish Money</span></li>
+    <li><span class="where">Europe</span><span class="val">FR76 2823 3000 0192 9473 6333 174</span><button class="copy" data-v="FR7628233000019294736333174" type="button">Copy</button><span class="how">IBAN · Revolut joint account<br>Account holder: M OKASHA &amp; N Binte Mohd Abdullah</span></li>
+    <li><span class="where">Singapore</span><span class="val">+65 8278 8744</span><button class="copy" data-v="+6582788744" type="button">Copy</button><span class="how">PayNow</span></li>
+   </ul>
+   <p class="note small">Thank you for your kindness and your prayers.</p>
+   <div class="actions"><a class="btn ghost" href="#">Back to our wedding</a></div>
+  </article>
+ </div>
 
 </main>
 
 <script>
 {
  const ringsSvg = `<svg viewBox="0 0 200 200" aria-hidden="true">
-   <circle cx="100" cy="100" r="88" fill="none" stroke="#d4bc68" stroke-width="2"/>
-   <circle cx="104" cy="96" r="80" fill="none" stroke="#d4bc68" stroke-width="1.2" opacity=".8"/>
+   <circle cx="100" cy="100" r="88" fill="none" stroke="#d9b23c" stroke-width="2"/>
+   <circle cx="104" cy="96" r="80" fill="none" stroke="#d9b23c" stroke-width="1.2" opacity=".8"/>
    <use href="#petal5" x="10" y="2" width="58" height="58"/>
    <use href="#pink" x="44" y="-4" width="34" height="34"/>
    <use href="#leaf" x="66" y="4" width="10" height="44" transform="rotate(60 71 26)"/>
    <use href="#petal5" x="140" y="138" width="46" height="46"/>
    <use href="#leaf" x="120" y="150" width="9" height="40" transform="rotate(-70 124 170)"/>
-   <circle cx="132" cy="186" r="3" fill="#b9a3dc"/><circle cx="178" cy="132" r="3" fill="#cbbbe8"/>
+   <circle cx="132" cy="186" r="3" fill="#c6a8f2"/><circle cx="178" cy="132" r="3" fill="#f6a6d6"/>
   </svg>
   <div class="names"><span>Mohammad Ali</span><i>&amp;</i><span>Nur Shafeeqah</span></div>`;
  document.querySelectorAll('[data-rings]').forEach(el => el.innerHTML = ringsSvg);
 
- const views = ['ceremony', 'livestream', 'dinner', 'gifts'];
- let from = 'home';
- try { from = sessionStorage.getItem('from') || 'home'; } catch (e) {}
-
+ const sections = ['ceremony', 'livestream', 'dinner'];
  const show = () => {
   const h = location.hash.slice(1);
-  const v = views.includes(h) ? h : 'home';
-  if (v !== 'gifts') { from = v; try { sessionStorage.setItem('from', v); } catch (e) {} }
-  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  const back = document.querySelector('[data-back]');
-  back.href = from === 'home' ? '#' : '#' + from;
-  back.textContent = from === 'home' ? 'Back' : 'Back to my invitation';
-  window.scrollTo(0, 0);
+  const tab = h === 'gifts' ? 'gifts' : 'wedding';
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 't-' + tab));
+  document.querySelectorAll('[data-tab]').forEach(a => {
+   if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  if (sections.includes(h)) requestAnimationFrame(() => document.getElementById(h).scrollIntoView());
+  else window.scrollTo(0, 0);
  };
  addEventListener('hashchange', show);
  show();
