@@ -2,82 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf8ff">
 <title>Mohammad Ali & Nur Shafeeqah</title>
-<meta name="claude:search" content="A wedding invitation website on one page: welcome, ceremony, livestream and dinner details, plus a wedding gifts tab with transfer details and copy buttons. Bright lavender flowers, gold rings, a calligraphy bismillah and a script font, styled like the printed invitation cards. Also called a wedding site or e-invite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
- --bg:light-dark(#fbf8ff,#1f1828);
- --card:light-dark(#ffffff,#2b2236);
- --ink:light-dark(#3f3448,#f1e9f8);
- --soft:light-dark(#6f6479,#c4b8cf);
- --plum:light-dark(#8455c8,#cdb0f5);
- --plum-ink:light-dark(#ffffff,#21182a);
- --gold:light-dark(#d9b23c,#e6c75e);
- --wash:light-dark(#f1e7ff,#382c46);
- --line:light-dark(#ebe0f8,#4a3d59);
- --tint:light-dark(#f7f1ff,#30263c)}
+:root{color-scheme:light;--bg:#fbf8ff;--card:#fff;--ink:#3f3448;--soft:#6f6479;--plum:#8455c8;--plum-d:#6a3daf;--gold:#d9b23c;--gold-d:#a9851c;--wash:#f1e7ff;--line:#ebe0f8;--tint:#f7f1ff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,"Segoe UI",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-a{color:var(--plum)}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 0,#fff 0,var(--bg) 55%,var(--wash) 100%);color:var(--ink);font:16px/1.5 Montserrat,"Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+p,h1,h2,ul{margin:0}
+.flora{position:fixed;pointer-events:none;width:clamp(150px,34vmin,330px);height:auto}
+.f1{top:-24px;left:-34px}.f2{top:-26px;right:-40px;transform:scaleX(-1) rotate(10deg)}
+.f3{bottom:-44px;left:-44px;transform:scaleY(-1) rotate(-6deg)}.f4{bottom:-36px;right:-36px;transform:rotate(180deg)}
+.bism{aspect-ratio:850/496;background:var(--plum);-webkit-mask:url(bismillah.png) center/contain no-repeat;mask:url(bismillah.png) center/contain no-repeat}
 
-/* tabs */
-.top{position:sticky;top:0;z-index:5;display:flex;justify-content:center;padding:12px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px -12px rgb(120 70 190/.35)}
-.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap}
-.tabs a[aria-current=page]{background:var(--plum);color:var(--plum-ink)}
-.sub{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
-.sub a{text-decoration:none;color:var(--plum);font-weight:500;padding:6px 2px;display:inline-block}
-
-.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px;padding:clamp(28px,6vw,64px) max(16px,4vw) clamp(56px,9vw,110px)}
-.flora{position:fixed;pointer-events:none;width:clamp(160px,30vw,350px);height:auto;z-index:0}
-.f1{top:20px;left:-40px}.f2{top:10px;right:-50px;transform:scaleX(-1) rotate(10deg)}
-.f3{bottom:-50px;left:-50px;transform:scaleY(-1) rotate(-6deg)}.f4{bottom:-40px;right:-40px;transform:rotate(180deg)}
-
-.card{position:relative;z-index:1;width:100%;max-width:580px;background:var(--card);border-radius:8px;padding:clamp(30px,6vw,52px) clamp(20px,6vw,52px);text-align:center;box-shadow:0 22px 60px -30px rgb(120 70 190/.45);border:1px solid var(--line)}
-.card:before{content:"";position:absolute;inset:10px;border:1px solid var(--gold);border-radius:4px;opacity:.7;pointer-events:none}
-.bism{width:min(190px,56%);aspect-ratio:850/496;margin:0 auto 10px;background:var(--plum);-webkit-mask:url(bismillah.png) center/contain no-repeat;mask:url(bismillah.png) center/contain no-repeat}
-.lead{margin:0;letter-spacing:.04em}
-.rings{width:min(250px,70%);margin:14px auto 6px;position:relative;aspect-ratio:1}
+/* pages: one at a time, each sized to the screen (script sets the card's font-size, everything inside is in em) */
+.page{position:fixed;inset:0;display:none;place-items:center;perspective:1600px;overflow:hidden;
+ padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.page.on,.measure .page{display:grid}
+.page.scroll{overflow-y:auto;align-items:start}
+.card{position:relative;width:min(100%,29em);font-size:13px;background:var(--card);border-radius:.7em;padding:1.9em 1.6em 1.8em;text-align:center;border:1px solid var(--line);box-shadow:0 1.4em 4em -1.6em rgb(120 70 190/.5)}
+.card:before{content:"";position:absolute;inset:.55em;border:1px solid var(--gold);border-radius:.4em;opacity:.75;pointer-events:none}
+.card>*{position:relative}
+.card .bism{width:9.5em;margin:0 auto .5em}
+.lead{letter-spacing:.03em}
+.rings{width:14em;margin:.5em auto;position:relative;aspect-ratio:1}
 .rings svg{width:100%;height:100%;display:block}
-.names{position:absolute;inset:0;display:grid;place-content:center;font:clamp(34px,8vw,46px)/1.05 "Great Vibes",cursive;color:var(--ink)}
+.names{position:absolute;inset:0;display:grid;place-content:center;font:2.65em/1.05 "Great Vibes",cursive;white-space:nowrap}
 .names i{font-style:normal;color:var(--plum);font-size:.7em;line-height:1.2}
-.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--plum);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:4px 14px;margin:0 0 6px}
-h1,h2{font:clamp(36px,8vw,50px)/1.05 "Great Vibes",cursive;color:var(--plum);margin:6px 0 4px;font-weight:400}
-.date{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:16px 0 6px}
-.date .side{border-block:2px solid var(--gold);padding:6px 0;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+h1,h2{font:400 3em/1.1 "Great Vibes",cursive;color:var(--plum);outline:0}
+.kicker{display:inline-block;font-size:.78em;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--plum-d);background:var(--tint);border:1px solid var(--line);border-radius:99em;padding:.35em 1.2em;margin-bottom:.5em}
+.date{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.8em;margin:1.2em 0 .6em}
+.date .side{border-block:2px solid var(--gold);padding:.45em 0;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:.86em}
 .date .mid{display:grid;line-height:1.1}
-.date .mid small{font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-.date .mid b{font-size:48px;font-weight:400;color:var(--plum)}
-.place{margin:16px 0 4px}
-.place b{display:block;font-size:17px}
-.zones{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
-.zones li{border:1px solid var(--line);background:var(--tint);border-radius:999px;padding:6px 14px;font-size:14px}
-.zones li b{color:var(--plum);font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--plum);color:var(--plum-ink);font:500 15px Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer;letter-spacing:.02em}
-.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
-.btn:focus-visible,.copy:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
-.note{max-width:44ch;margin:14px auto 0}
-.small{font-size:14px;color:var(--soft)}
-.orn{display:block;width:120px;margin:16px auto;color:var(--gold)}
-.acc{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;text-align:start}
-.acc li{border:1px solid var(--line);background:var(--tint);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-.acc .where{grid-column:1/-1;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--plum);font-weight:700}
-.acc .how{grid-column:1/-1;font-size:14px;color:var(--soft)}
-.acc .val{font-weight:500;font-size:16px;overflow-wrap:anywhere}
-.copy{min-height:44px;min-width:72px;border-radius:999px;border:1.5px solid var(--plum);background:var(--card);color:var(--plum);font:500 14px Montserrat,sans-serif;cursor:pointer}
-.copy.done{background:var(--plum);color:var(--plum-ink)}
-.count{margin-top:14px;font-size:14px;color:var(--soft)}
-.tab{display:none;width:100%;grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px}.tab.on{display:grid}
-@media(prefers-reduced-motion:no-preference){.tab.on{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+.date small{font-size:.95em;letter-spacing:.06em;text-transform:uppercase}
+.date b{font-size:3.2em;font-weight:400;color:var(--plum)}
+.place{margin-top:1.1em}.place b{display:block;font-size:1.12em}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-top:1.1em;padding:0;list-style:none}
+.zones li{border:1px solid var(--line);background:var(--tint);border-radius:.6em;padding:.5em .4em;line-height:1.3}
+.zones b{display:block;color:var(--plum-d);font-size:1.15em}
+.note{max-width:40ch;margin:.8em auto 0}
+.small{font-size:.8em;color:var(--soft)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:max(44px,3.1em);padding:.55em 1.5em;border-radius:99em;font:700 1em/1.2 Montserrat,sans-serif;text-decoration:none;color:#fff;cursor:pointer;
+ background:linear-gradient(180deg,#9b6be0,var(--plum-d));border:2px solid var(--gold);box-shadow:0 .25em 0 #4f2a87,0 .9em 1.4em -.5em rgb(90 45 160/.6);transition:transform .18s,box-shadow .18s,filter .18s}
+.btn svg{width:1.15em;height:1.15em;flex:none;transition:transform .25s}
+.btn:hover,.tile:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn:active,.tile:active{transform:translateY(3px);box-shadow:0 0 0 #4f2a87,0 .3em .6em -.2em rgb(90 45 160/.6)}
+.btn:hover .go{transform:translateX(4px)}
+.btn.back{background:#fff;color:var(--plum-d);border-color:var(--plum);box-shadow:0 .2em 0 #cbb2ee,0 .8em 1.2em -.6em rgb(90 45 160/.4);font-weight:500}
+.btn.back:hover .bk{transform:translateX(-4px)}
+.actions{display:flex;flex-direction:column;align-items:center;gap:.9em;margin-top:1.3em}
+:is(.btn,.tile,.copy,.env):focus-visible{outline:3px solid var(--gold-d);outline-offset:3px}
+.pick{font-size:.85em;font-weight:500;color:var(--plum-d);margin-top:1em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin-top:.6em}
+.tile{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6em;text-align:start;text-decoration:none;color:#fff;padding:.7em .75em;min-height:max(48px,4em);border-radius:.8em;cursor:pointer;
+ background:linear-gradient(180deg,#9b6be0,var(--plum-d));border:2px solid var(--gold);box-shadow:0 .25em 0 #4f2a87,0 .9em 1.4em -.6em rgb(90 45 160/.6);transition:transform .18s,box-shadow .18s,filter .18s}
+.tile>svg{width:1.6em;height:1.6em}
+.tile>svg.go{width:1em;height:1em;transition:transform .25s}
+.tile:hover .go{transform:translateX(4px)}
+.tile b{display:block;line-height:1.15}.tile small{font-size:.76em;line-height:1.2;display:block;margin-top:.15em}
+.tile.gold{background:linear-gradient(180deg,#f7de8c,#dfb840);color:#3f2c05;border-color:var(--plum);box-shadow:0 .25em 0 #9c7a17,0 .9em 1.4em -.6em rgb(150 110 20/.6)}
+.tile.gold:active{box-shadow:0 0 0 #9c7a17}
+
+/* gifts */
+.acc{list-style:none;padding:0;margin:1em 0 0;display:grid;gap:.7em;text-align:start}
+.acc li{border:1px solid var(--line);background:var(--tint);border-radius:.6em;padding:.7em .9em;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1em .8em;align-items:center}
+.acc .where{font-size:.8em;letter-spacing:.05em;text-transform:uppercase;color:var(--plum-d);font-weight:700}
+.acc .val{font-weight:700;white-space:nowrap;grid-column:1}
+.acc .iban{font-size:.86em}
+.acc .how{font-size:.8em;color:var(--soft);line-height:1.35;grid-column:1/-1}
+.copy{grid-column:2;grid-row:1/3;min-height:44px;padding:0 1em;border-radius:99em;border:2px solid var(--plum);background:#fff;color:var(--plum-d);font:700 .88em Montserrat,sans-serif;cursor:pointer;box-shadow:0 .2em 0 #cbb2ee;transition:transform .15s,box-shadow .15s}
+.copy:hover{background:var(--wash)}.copy:active{transform:translateY(2px);box-shadow:none}
+.copy.done{background:var(--plum-d);color:#fff}
+.acc li.wide .copy{grid-row:1;}.acc li.wide .val{grid-column:1/-1}
+
+/* landscape: two halves, like an open card */
+@media(min-aspect-ratio:11/10){
+ .card{width:min(100%,56em);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 3em;padding:2.2em 2.8em}
+ .card:after{content:"";position:absolute;top:2.4em;bottom:2.4em;left:50%;width:1px;background:linear-gradient(transparent,var(--gold),transparent)}
+ .rings{width:17em}.names{font-size:3.2em}
+}
+
+/* envelope */
+.intro{position:fixed;inset:0;z-index:20;display:none;place-content:center;justify-items:center;gap:min(4vh,30px);background:radial-gradient(120% 90% at 50% 30%,#fff 0,var(--bg) 50%,#e9dbff 100%)}
+.js .intro{display:grid}
+.intro .bism{width:min(170px,40vw,26vh)}
+.env{--w:min(84vw,76vh,520px);position:relative;width:var(--w);height:calc(var(--w)*.64);padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;filter:drop-shadow(0 18px 26px rgb(100 55 170/.35))}
+.env>*{position:absolute}
+.env svg{display:block;width:100%;height:100%;overflow:visible}
+.e-back{inset:0;border-radius:10px;background:#a783df}
+.e-letter{z-index:2;left:6%;right:6%;top:6%;bottom:6%;background:#fff;border-radius:6px;display:grid;place-content:center;text-align:center;font:calc(var(--w)*.085)/1.05 "Great Vibes",cursive;outline:1px solid var(--gold);outline-offset:-8px}
+.e-letter i{font-style:normal;color:var(--plum);font-size:.75em}
+.e-front{z-index:3;inset:0}
+.e-flap{z-index:4;left:0;right:0;top:0;height:62%;transform-origin:top;transform:perspective(1200px) rotateX(0)}
+.e-seal{z-index:5;left:50%;top:60%;width:22%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;font:calc(var(--w)*.054)/1 "Great Vibes",cursive;color:#5d4306;background:radial-gradient(circle at 35% 30%,#fbe9ad,#e2bd4b 55%,#b98f22);box-shadow:0 3px 8px rgb(70 40 0/.45),inset 0 0 0 calc(var(--w)*.009) #c99f30,inset 0 0 0 calc(var(--w)*.014) #f3d98a}
+.tap{pointer-events:none;font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+ .intro .env{animation:float 3.6s ease-in-out infinite}
+ .intro .e-seal{animation:pulse 1.8s ease-in-out infinite}
+ @keyframes float{50%{transform:translateY(-8px)}}
+ @keyframes pulse{50%{scale:1.08}}
+ .intro.open .env,.intro.open .e-seal{animation:none}
+}
+.petal{position:fixed;z-index:15;pointer-events:none;left:0;top:0}
 </style>
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>html,body{height:auto;overflow:auto}.page{position:static;display:grid}</style></noscript>
 </head>
 <body>
 
@@ -136,89 +172,99 @@ h1,h2{font:clamp(36px,8vw,50px)/1.05 "Great Vibes",cursive;color:var(--plum);mar
 <svg class="flora f3" viewBox="0 0 360 360" aria-hidden="true"><use href="#cluster"/></svg>
 <svg class="flora f4" viewBox="0 0 360 360" aria-hidden="true"><use href="#cluster"/></svg>
 
-<header class="top">
- <nav class="tabs" aria-label="Pages">
-  <a href="#" data-tab="wedding">Our wedding</a>
-  <a href="#gifts" data-tab="gifts">Wedding gifts</a>
- </nav>
-</header>
-
-<main class="stage">
-
- <!-- All the invitations -->
- <div class="tab" id="t-wedding">
-
+<main>
+ <section class="page" data-page="home" aria-label="Main page">
   <article class="card">
-   <div class="bism" role="img" aria-label="Bismillah ir-Rahman ir-Rahim" lang="ar"></div>
-   <p class="lead">Please join us to celebrate the marriage of</p>
-   <div class="rings" data-rings></div>
-   <p class="lead">Saturday 23 January 2027</p>
-   <svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6h48M72 6h48" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-   <p class="note">Welcome, and thank you for being part of our story. With gratitude to Allah and with our families' blessing, we are so happy to begin our married life surrounded by the people we love, near and far.</p>
-   <ul class="sub" aria-label="On this page">
-    <li><a href="#ceremony">Ceremony</a></li><li><a href="#livestream">Watch online</a></li><li><a href="#dinner">Dinner</a></li><li><a href="#gifts">Wedding gifts</a></li>
-   </ul>
-   <p class="count" data-count></p>
+   <div>
+    <div class="bism" role="img" aria-label="Bismillah ir-Rahman ir-Rahim"></div>
+    <p class="lead">Please join us to celebrate the marriage of</p>
+    <div class="rings" data-rings></div>
+    <p class="lead"><b>Saturday 23 January 2027</b></p>
+    <p class="small" data-count></p>
+   </div>
+   <div>
+    <p class="note">Welcome, and thank you for being part of our story. With gratitude to Allah and with our families' blessing, we are so happy to begin our married life surrounded by the people we love, near and far.</p>
+    <p class="pick">Tap an invitation to open it</p>
+    <nav class="tiles" aria-label="Invitations">
+     <a class="tile" href="#ceremony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="6"/><circle cx="15.5" cy="14" r="6"/><path d="M7 5l2-2 2 2-2 2z"/></svg><span><b>Ceremony</b><small>In person, 2pm</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a class="tile" href="#livestream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 11l6-3.5v9l-6-3.5"/></svg><span><b>Livestream</b><small>Watch online</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a class="tile" href="#dinner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1.500-4 5-4 9h4"/></svg><span><b>Dinner</b><small>Grenoble, 8pm</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a class="tile gold" href="#gifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 11h17v9.500h-17zM2.500 7h19v4h-19zM12 7v13.500M12 7C9 7 7 5.500 7.500 4S11 3 12 7c1-4 4-4.500 4.500-3S15 7 12 7"/></svg><span><b>Wedding gifts</b><small>Our details</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+   </div>
   </article>
+ </section>
 
-  <section class="card" id="ceremony">
-   <p class="kicker">The ceremony</p>
-   <h2>Join us in person</h2>
-   <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 2pm</span></div>
-   <div class="place"><b>Château de la Rochette</b>127 Boulevard Paul Langevin<br>38600 Fontaine, France</div>
-   <div class="actions">
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chateau+de+la+Rochette+127+Boulevard+Paul+Langevin+38600+Fontaine+France" target="_blank" rel="noopener">Open in Google Maps</a>
-   </div>
-  </section>
-
-  <section class="card" id="livestream">
-   <p class="kicker">The livestream</p>
-   <h2>Join us online</h2>
-   <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">Online</span></div>
-   <ul class="zones">
-    <li><b>2pm</b> France</li><li><b>3pm</b> Lebanon</li><li><b>4pm</b> Saudi Arabia</li><li><b>9pm</b> Singapore</li>
-   </ul>
-   <div class="actions">
-    <a class="btn" href="https://meet.google.com/wsx-tvda-jwb" target="_blank" rel="noopener">Join the livestream</a>
-   </div>
-   <p class="note small">Google Meet: meet.google.com/wsx-tvda-jwb<br>Open the link a few minutes early. It works in a browser or the Google Meet app.</p>
-  </section>
-
-  <section class="card" id="dinner">
-   <p class="kicker">The dinner</p>
-   <h2>Join us for dinner</h2>
-   <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 8pm</span></div>
-   <div class="place"><b>Restaurant Bayrout</b>10 rue Marcel Porte<br>38100 Grenoble, France</div>
-   <div class="actions">
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Bayrout+10+rue+Marcel+Porte+38100+Grenoble" target="_blank" rel="noopener">Open in Google Maps</a>
-   </div>
-   <p class="note small">RSVP: +33 7 46 52 04 19</p>
-  </section>
-
-  <div class="actions"><a class="btn" href="#gifts">Wedding gifts</a></div>
- </div>
-
- <!-- Gifts -->
- <div class="tab" id="t-gifts">
+ <section class="page" data-page="ceremony" aria-label="Ceremony">
   <article class="card">
-   <div class="bism" role="img" aria-label="Bismillah ir-Rahman ir-Rahim" lang="ar"></div>
-   <h1>Wedding gifts</h1>
-   <p class="note">Your presence on our special day is the greatest gift of all. For those who have kindly asked, should you wish to send a gift, our details are below.</p>
-   <ul class="acc">
-    <li><span class="where">Lebanon</span><span class="val">+961 71 309 813</span><button class="copy" data-v="+96171309813" type="button">Copy</button><span class="how">Whish Money</span></li>
-    <li><span class="where">Europe</span><span class="val">FR76 2823 3000 0192 9473 6333 174</span><button class="copy" data-v="FR7628233000019294736333174" type="button">Copy</button><span class="how">IBAN · Revolut joint account<br>Account holder: M OKASHA &amp; N Binte Mohd Abdullah</span></li>
-    <li><span class="where">Singapore</span><span class="val">+65 8278 8744</span><button class="copy" data-v="+6582788744" type="button">Copy</button><span class="how">PayNow</span></li>
-   </ul>
-   <p class="note small">Thank you for your kindness and your prayers.</p>
-   <div class="actions"><a class="btn ghost" href="#">Back to our wedding</a></div>
+   <div><p class="kicker">The ceremony</p><h2 tabindex="-1">Join us in person</h2><div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 2pm</span></div></div>
+   <div>
+    <div class="place"><b>Château de la Rochette</b>127 Boulevard Paul Langevin<br>38600 Fontaine, France</div>
+    <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chateau+de+la+Rochette+127+Boulevard+Paul+Langevin+38600+Fontaine+France" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Open in Google Maps</a><a class="btn back" href="#"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Main page</a></div>
+   </div>
   </article>
- </div>
+ </section>
 
+ <section class="page" data-page="livestream" aria-label="Livestream">
+  <article class="card">
+   <div><p class="kicker">The livestream</p><h2 tabindex="-1">Join us online</h2><div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">Online</span></div></div>
+   <div>
+    <ul class="zones"><li><b>2pm</b>France</li><li><b>3pm</b>Lebanon</li><li><b>4pm</b>Saudi Arabia</li><li><b>9pm</b>Singapore</li></ul>
+    <div class="actions"><a class="btn" href="https://meet.google.com/wsx-tvda-jwb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 11l6-3.5v9l-6-3.5"/></svg>Join the wedding</a></div>
+    <p class="small" style="margin-top:.9em">Please join a few minutes early.</p>
+    <div class="actions" style="margin-top:1em"><a class="btn back" href="#"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Main page</a></div>
+   </div>
+  </article>
+ </section>
+
+ <section class="page" data-page="dinner" aria-label="Dinner">
+  <article class="card">
+   <div><p class="kicker">The dinner</p><h2 tabindex="-1">Join us for dinner</h2><div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 8pm</span></div></div>
+   <div>
+    <div class="place"><b>Restaurant Bayrout</b>10 rue Marcel Porte<br>38100 Grenoble, France</div>
+    <p style="margin-top:.7em">RSVP: +33 7 46 52 04 19</p>
+    <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Bayrout+10+rue+Marcel+Porte+38100+Grenoble" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Open in Google Maps</a><a class="btn back" href="#"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Main page</a></div>
+   </div>
+  </article>
+ </section>
+
+ <section class="page" data-page="gifts" aria-label="Wedding gifts">
+  <article class="card">
+   <div>
+    <div class="bism" role="img" aria-label="Bismillah ir-Rahman ir-Rahim"></div>
+    <h2 tabindex="-1">Wedding gifts</h2>
+    <p class="note">Your presence on our special day is the greatest gift of all. For those who have kindly asked, should you wish to send a gift, our details are here.</p>
+   </div>
+   <div>
+    <ul class="acc">
+     <li><span class="where">Lebanon · Whish Money</span><span class="val">+961 71 309 813</span><button class="copy" data-v="+96171309813" type="button" aria-label="Copy the Whish Money number">Copy</button></li>
+     <li class="wide"><span class="where">Europe · IBAN (Revolut)</span><button class="copy" data-v="FR7628233000019294736333174" type="button" aria-label="Copy the IBAN">Copy</button><span class="val iban">FR76 2823 3000 0192 9473 6333 174</span><span class="how">Joint account: M OKASHA &amp; N Binte Mohd Abdullah</span></li>
+     <li><span class="where">Singapore · PayNow</span><span class="val">+65 8278 8744</span><button class="copy" data-v="+6582788744" type="button" aria-label="Copy the PayNow number">Copy</button></li>
+    </ul>
+    <p class="small" style="margin-top:.9em">Thank you for your kindness and your prayers.</p>
+    <div class="actions" style="margin-top:.9em"><a class="btn back" href="#"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Main page</a></div>
+   </div>
+  </article>
+ </section>
 </main>
+
+<div class="intro" id="intro">
+ <div class="bism" role="img" aria-label="Bismillah ir-Rahman ir-Rahim"></div>
+ <button class="env" id="env" type="button" aria-label="Open the invitation from Mohammad Ali and Nur Shafeeqah">
+  <span class="e-back"></span>
+  <span class="e-letter"><span>Mohammad Ali</span><i>&amp;</i><span>Nur Shafeeqah</span></span>
+  <span class="e-front"><svg viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1.500L50 38 0 64z" fill="#d9c5f8"/><path d="M100 1.500L50 38l50 26z" fill="#d9c5f8"/><path d="M0 64L46 31q4-3 8 0l46 33z" fill="#e8daff" stroke="#c9afef" stroke-width=".4"/></svg></span>
+  <span class="e-flap"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 0h98q1 0 .5 1L54 37q-4 3-8 0L.5 1Q0 0 1 0z" fill="#c9aef2" stroke="#d9b23c" stroke-width=".7"/></svg></span>
+  <span class="e-seal">M&amp;N</span>
+ </button>
+ <span class="btn tap" aria-hidden="true">Tap to open your invitation</span>
+</div>
 
 <script>
 {
- const ringsSvg = `<svg viewBox="0 0 200 200" aria-hidden="true">
+ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+ const calm = matchMedia('(prefers-reduced-motion:reduce)');
+ $('[data-rings]').innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">
    <circle cx="100" cy="100" r="88" fill="none" stroke="#d9b23c" stroke-width="2"/>
    <circle cx="104" cy="96" r="80" fill="none" stroke="#d9b23c" stroke-width="1.2" opacity=".8"/>
    <use href="#petal5" x="10" y="2" width="58" height="58"/>
@@ -227,33 +273,98 @@ h1,h2{font:clamp(36px,8vw,50px)/1.05 "Great Vibes",cursive;color:var(--plum);mar
    <use href="#petal5" x="140" y="138" width="46" height="46"/>
    <use href="#leaf" x="120" y="150" width="9" height="40" transform="rotate(-70 124 170)"/>
    <circle cx="132" cy="186" r="3" fill="#c6a8f2"/><circle cx="178" cy="132" r="3" fill="#f6a6d6"/>
-  </svg>
-  <div class="names"><span>Mohammad Ali</span><i>&amp;</i><span>Nur Shafeeqah</span></div>`;
- document.querySelectorAll('[data-rings]').forEach(el => el.innerHTML = ringsSvg);
+  </svg><h1 class="names" tabindex="-1" style="color:inherit"><span>Mohammad Ali</span><i>&amp;</i><span>Nur Shafeeqah</span></h1>`;
 
- const sections = ['ceremony', 'livestream', 'dinner'];
- const show = () => {
-  const h = location.hash.slice(1);
-  const tab = h === 'gifts' ? 'gifts' : 'wedding';
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 't-' + tab));
-  document.querySelectorAll('[data-tab]').forEach(a => {
-   if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  });
-  if (sections.includes(h)) requestAnimationFrame(() => document.getElementById(h).scrollIntoView());
-  else window.scrollTo(0, 0);
+ // Fit every card to the screen: the largest text size at which the whole card is visible
+ const fit = () => { document.body.classList.add('measure'); $$('.page').forEach(p => {
+  const c = $('.card', p), h = p.clientHeight - 28;
+  const ok = f => { c.style.fontSize = f + 'px'; return c.offsetHeight <= h && c.scrollWidth <= c.clientWidth && $$('.val,.tile,.btn', c).every(e => e.scrollWidth <= e.clientWidth + 1); };
+  let lo = 10, hi = innerWidth < 600 ? Math.min(17, innerWidth / 24) : 21;
+  if (!ok(hi)) { while (hi - lo > .1) { const m = (lo + hi) / 2; ok(m) ? lo = m : hi = m; } p.classList.toggle('scroll', !ok(lo)); }
+  else p.classList.remove('scroll');
+ }); document.body.classList.remove('measure'); };
+ fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit); addEventListener('load', fit);
+
+ // Petals that drift across on every page change
+ const petals = n => {
+  if (calm.matches) return;
+  if (innerWidth < 600) n = Math.ceil(n * .6);
+  for (let i = 0; i < n; i++) {
+   const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), s = 16 + Math.random() * 26;
+   e.setAttribute('class', 'petal'); e.setAttribute('width', s); e.setAttribute('height', s); e.setAttribute('aria-hidden', 'true');
+   e.innerHTML = `<use href="#${['petal5', 'pink', 'petal5', 'leaf'][i % 4]}"/>`;
+   document.body.append(e);
+   const x = Math.random() * innerWidth, dx = (Math.random() - .3) * 260, r = Math.random() * 360;
+   e.animate([
+    { transform: `translate(${x}px,-50px) rotate(${r}deg)`, opacity: 0 },
+    { opacity: 1, offset: .15 },
+    { transform: `translate(${x + dx * .7}px,${innerHeight * .6}px) rotate(${r + 200}deg)`, opacity: .9, offset: .65 },
+    { transform: `translate(${x + dx}px,${innerHeight + 50}px) rotate(${r + 380}deg)`, opacity: 0 }
+   ], { duration: 2200 + Math.random() * 1800, delay: Math.random() * 500, easing: 'ease-in-out', fill: 'both' }).onfinish = () => e.remove();
+  }
  };
- addEventListener('hashchange', show);
- show();
 
- const wed = new Date(2027, 0, 23);
+ // Each page has its own entrance
+ const enter = {
+  home: [{ transform: 'scale(.86)', opacity: 0, filter: 'blur(6px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }],
+  ceremony: [{ transform: 'rotateY(-95deg)', transformOrigin: 'left', opacity: .2 }, { transform: 'none', transformOrigin: 'left', opacity: 1 }],
+  livestream: [{ clipPath: 'circle(0% at 50% 50%)', transform: 'scale(1.06)' }, { clipPath: 'circle(100% at 50% 50%)', transform: 'none' }],
+  dinner: [{ transform: 'rotateX(80deg)', transformOrigin: 'bottom', opacity: 0 }, { transform: 'none', transformOrigin: 'bottom', opacity: 1 }],
+  gifts: [{ transform: 'translateY(60px) scale(.5) rotate(-6deg)', opacity: 0 }, { transform: 'scale(1.03) rotate(1deg)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }]
+ };
+ let cur = null, leaving = null;
+ const go = (name, focus) => {
+  const next = $(`[data-page="${name}"]`);
+  if (next === cur) return;
+  leaving?.finish();
+  const old = cur; cur = next;
+  const come = () => {
+   if (cur !== next) return;
+   $$('.page').forEach(p => p.classList.toggle('on', p === next));
+   if (focus) $('[tabindex="-1"]', next)?.focus({ preventScroll: true });
+   const card = $('.card', next);
+   if (calm.matches) { card.animate([{ opacity: 0 }, { opacity: 1 }], 200); return; }
+   card.animate(enter[name], { duration: 850, easing: 'cubic-bezier(.2,.75,.25,1)' });
+   $$('.card>div>*', next).forEach((e, i) => e.animate([{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }], { duration: 550, delay: 250 + i * 80, easing: 'ease-out', fill: 'backwards' }));
+   petals(16);
+  };
+  if (!old || calm.matches) return come();
+  leaving = $('.card', old).animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-24px) scale(.92)', opacity: 0 }], { duration: 260, easing: 'ease-in' });
+  leaving.onfinish = () => { leaving = null; come(); };
+ };
+ const names = Object.keys(enter);
+ const route = focus => { const h = location.hash.slice(1); go(names.includes(h) ? h : 'home', focus); };
+
+ // The envelope
+ const intro = $('#intro'); let opened = false;
+ const open = async () => {
+  if (opened) return; opened = true;
+  const done = () => { intro.remove(); };
+  const start = () => { route(true); addEventListener('hashchange', () => route(true)); };
+  if (calm.matches) { start(); done(); return; }
+  intro.classList.add('open');
+  const a = (s, k, o) => $(s, intro).animate(k, { fill: 'forwards', easing: 'cubic-bezier(.4,0,.2,1)', ...o }).finished;
+  a('.bism', [{ opacity: 1 }, { opacity: 0 }], { duration: 350 });
+  a('.tap', [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
+  await a('.e-seal', [{ transform: 'none', opacity: 1 }, { transform: 'scale(1.25) rotate(-8deg)', opacity: 1, offset: .4 }, { transform: 'scale(.3) rotate(25deg)', opacity: 0 }], { duration: 480 });
+  a('.e-flap', [{ zIndex: 4, transform: 'perspective(1200px) rotateX(0)' }, { zIndex: 1, transform: 'perspective(1200px) rotateX(180deg)' }], { duration: 750 });
+  await new Promise(r => setTimeout(r, 600));
+  petals(22);
+  await a('.e-letter', [{ transform: 'none' }, { transform: 'translateY(-72%)' }], { duration: 800 });
+  a('.e-letter', [{ zIndex: 6, transform: 'translateY(-72%)' }, { zIndex: 6, transform: 'translateY(-10%) scale(1.7)' }], { duration: 650 });
+  setTimeout(start, 380);
+  await intro.animate([{ opacity: 1 }, { opacity: 1, offset: .4 }, { opacity: 0 }], { duration: 750, fill: 'forwards' }).finished;
+  done();
+ };
+ intro.addEventListener('click', open);
+
  const now = new Date(); now.setHours(0, 0, 0, 0);
- const d = Math.round((wed - now) / 864e5);
- const txt = d > 1 ? d + ' days to go' : d === 1 ? 'Tomorrow!' : d === 0 ? 'Today!' : '';
- document.querySelectorAll('[data-count]').forEach(el => el.textContent = txt);
+ const d = Math.round((new Date(2027, 0, 23) - now) / 864e5);
+ $('[data-count]').textContent = d > 1 ? d + ' days to go' : d === 1 ? 'Tomorrow!' : d === 0 ? 'Today!' : '';
 
- document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+ $$('.copy').forEach(b => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.dataset.v); b.textContent = 'Copied'; b.classList.add('done'); }
-  catch (e) { b.textContent = 'Select it'; }
+  catch { b.textContent = 'Select it'; }
   setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 2000);
  }));
 }
