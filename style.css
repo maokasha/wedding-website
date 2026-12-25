@@ -1,0 +1,94 @@
+@font-face{font-family:Roman;src:url(assets/roman.woff2) format("woff2");font-display:block}
+@font-face{font-family:Script;src:url(assets/script.woff2) format("woff2");font-display:block}
+:root{color-scheme:light;--linen:#e9e0f7;--ink:#432471;--plum:#5f34a3;--gold:#b98a2a;--paper:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--linen);color:var(--ink);font:15px/1.4 Roman,Georgia,serif;-webkit-text-size-adjust:100%}
+h1,h2,p,ul{margin:0;padding:0;font-weight:400;list-style:none}
+b,small{font-weight:400}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* every card is laid out at 360 x 503 and scaled to the 3D card */
+.sheet{position:relative;width:360px;height:503px;text-align:center;display:flex;flex-direction:column;align-items:center;outline:0}
+.bism{aspect-ratio:850/496;background:var(--plum);-webkit-mask:url(bismillah.png) center/contain no-repeat;mask:url(bismillah.png) center/contain no-repeat}
+
+#s-main{padding-top:24px}
+#s-main .bism{width:118px}
+.lead{margin-top:4px;font-size:15.5px;line-height:1.3}
+.hoops{position:relative;width:256px;height:256px;margin:1px 0 0}
+.hoops h1{position:absolute;left:50%;top:50%;width:246px;height:151.700px;transform:translate(-50%,-50%);display:grid;place-content:center;font:38px/1.16 Script,cursive;white-space:nowrap}
+.when{font-size:18.5px;line-height:1.2;margin-top:3px}
+.fine{font-size:13.5px;line-height:1.3}
+#s-main .fine{margin-top:2px}
+.turn{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:21px;font-size:12.5px;line-height:1.2;width:100%}
+#s-back{justify-content:center;padding:0 48px}
+#s-back .note{font-size:19px;line-height:1.55;text-wrap:balance}
+
+.card{padding:0 26px}
+.card header{align-self:stretch;margin:0 -1px;height:49px;display:flex;align-items:baseline;justify-content:space-between;padding-top:17px;flex:none}
+.card header b{font:26px/1 Script,cursive;outline:0}
+.card header span{font-size:14.5px}
+.card h2{font:41px/1.15 Script,cursive;margin-top:20px;outline:0}
+.date{align-self:stretch;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:15px;margin:13px 6px 0}
+.date .side{font-size:17px;line-height:1;padding:9px 0 8px;border:solid var(--gold);border-width:1.2px 0}
+.date .mid{display:grid;justify-items:center;line-height:1.1}
+.date small{font-size:15.5px}
+.date .mid b{font-size:50px;line-height:.98}
+.place{margin-top:21px;font-size:16.5px;line-height:1.36}
+.place b{display:block;font-size:20px;line-height:1.3}
+.rsvp{margin-top:7px;font-size:16.5px}.rsvp a{text-decoration:none}
+.label{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;margin-top:20px;background:var(--plum);color:var(--paper);text-decoration:none;font-size:17px;line-height:1;outline:1px solid var(--gold);outline-offset:-4px}
+.back{margin:auto 0 0;padding:12px 18px 23px;font-size:14.5px;line-height:1.2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.zones{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 6px 0}
+.zones li{padding:6px 4px 7px;line-height:1.2;font-size:15px;background:rgb(95 52 163/.07)}
+.zones b{display:block;font-size:20px}
+#s-livestream .label{margin-top:16px}#s-livestream .fine{margin-top:9px}
+#s-ceremony h2{margin-top:32px}#s-ceremony .date{margin-top:20px}#s-ceremony .place{margin-top:28px}#s-ceremony .label{margin-top:27px}
+#s-dinner h2{margin-top:24px}#s-dinner .date{margin-top:16px}#s-dinner .place{margin-top:22px}#s-dinner .label{margin-top:19px}
+#s-gifts .note{margin:17px -4px 0;font-size:15.2px;line-height:1.36;text-wrap:balance}
+.acc{align-self:stretch;display:grid;gap:9px;margin:16px -6px 0;text-align:start}
+.acc li{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:8px 10px 8px 12px;background:rgb(95 52 163/.07)}
+.acc .where{font-size:13.5px;line-height:1.3}
+.acc .val{font-size:18px;line-height:1.3;white-space:nowrap;grid-column:1}
+.acc .iban{font-size:14.600px;letter-spacing:-.1px;line-height:1.5}
+.acc .how{grid-column:1/-1;font-size:12.5px;line-height:1.3}
+.copy{grid-column:2;grid-row:1/3;min-height:38px;padding:0;width:62px;margin:0;font-size:14.5px;outline-offset:-3px}
+#s-gifts .fine{margin-top:15px}
+
+/* no 3D available: the same cards as plain paper */
+html:not(.gl) #scene,html.js:not(.flat):not(.gl) main{display:none}
+html:not(.gl) main{display:grid;justify-content:center;gap:28px;padding:28px 0}
+html:not(.gl) .sheet{background:var(--paper);box-shadow:0 1px 2px rgb(60 30 110/.3),0 18px 30px -14px rgb(60 30 110/.4);outline:1px solid var(--gold);outline-offset:-9px}
+html:not(.gl) .turn,html:not(.gl) .back,html:not(.js) #begin,.flat #begin{display:none}
+html:not(.gl) #s-back{height:auto;padding-block:48px}
+@media(max-width:359px){html:not(.gl) main{zoom:.88}}
+
+/* with 3D: the text layer lies exactly over the printed cards, invisible but selectable, clickable and readable aloud */
+.gl,.gl body{height:100%;overflow:hidden;overscroll-behavior:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;opacity:0;transition:opacity .9s ease}
+.shown #scene{opacity:1}
+.gl .sheet{position:fixed;left:0;top:0;transform-origin:0 0;visibility:hidden}
+.gl .sheet.live{visibility:visible}
+.gl .sheet,.gl .sheet *{color:transparent!important;background:none!important;border-color:transparent;outline-color:transparent;text-decoration-color:transparent}
+.gl .sheet [tabindex="-1"]{outline:0!important}
+.gl .sheet ::selection{background:rgb(217 178 60/.35)}
+#open,#tabs a{position:fixed;left:0;top:0;transform-origin:0 0;color:transparent;-webkit-tap-highlight-color:transparent;font-size:12px;overflow:hidden;white-space:nowrap;border-radius:2px}
+.gl a,.gl button{-webkit-tap-highlight-color:transparent}
+#open:focus-visible,#tabs a:focus-visible,.gl .sheet :is(a,button):focus-visible{outline:2.5px solid var(--plum)!important;outline-offset:3px!important}
+.gl .turn:focus-visible{outline-offset:-6px!important}
+[hidden]{display:none!important}
+#hint{position:fixed;left:0;right:0;top:0;text-align:center;font-size:18px;line-height:1.2;color:var(--ink);pointer-events:none;opacity:0;transition:opacity .9s}
+#hint.on{opacity:1}
+
+/* it begins with bismillah, written from right to left while everything loads */
+#begin{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .9s ease}
+#begin>*,#begin::after{grid-area:1/1}
+#begin .bism{width:min(250px,56vw)}
+/* a veil in the colour of the page slides off it; moving only the veil keeps the writing smooth while the page is busy */
+#begin::after{content:"";width:calc(min(250px,56vw)*1.4);aspect-ratio:1.4/.68;background:linear-gradient(to left,transparent,var(--linen) 25%);will-change:transform;animation:write 2.3s cubic-bezier(.45,.05,.4,1) .15s both}
+@keyframes write{from{transform:translateX(10.8%)}to{transform:translateX(-86%)}}
+#begin.gone::after{visibility:hidden}
+#begin.gone{opacity:0}
+@media(prefers-reduced-motion:reduce){#begin::after{display:none}}
