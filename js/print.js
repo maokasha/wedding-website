@@ -1,6 +1,6 @@
 // Prints the HTML cards into textures. Like a real press there are three passes:
 // red = plum ink, green = gold foil, blue = pressed into the paper without ink.
-export const W = 360, H = 503;
+export const W = 360, H = 503;   // the cards; buttons bring their own size
 const INK = '#f00', FOIL = '#0f0', PRESS = '#00f', BARE = '#0ff';
 let bism;
 
@@ -34,16 +34,17 @@ function text(c, node, o, el) {
 }
 
 const line = (c, x, y, w, h) => c.fillRect(x, y, w, h);
-const frame = (c, i, w) => { c.lineWidth = w; c.strokeStyle = FOIL; c.strokeRect(i, i, W - 2 * i, H - 2 * i); };
+const frame = (c, i, w, W, H) => { c.lineWidth = w; c.strokeStyle = FOIL; c.strokeRect(i, i, W - 2 * i, H - 2 * i); };
 
-/** draws one sheet; returns where the handwritten names go, as fractions of the card */
+/** draws one sheet or button; returns where the handwritten names go, as fractions of the card */
 export function print(sheet, cv, k) {
  const keep = sheet.style.transform; sheet.style.transform = 'none';
- const o = sheet.getBoundingClientRect(), c = cv.getContext('2d', { willReadFrequently: false });
+ const o = sheet.getBoundingClientRect(), W = o.width, H = o.height, plate = sheet.classList.contains('plate'), c = cv.getContext('2d', { willReadFrequently: false });
  if (cv.width !== Math.round(W * k)) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); }
  c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
  c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'lighter';
- frame(c, 10.5, 1.7); frame(c, 14.6, .7);
+ if (plate) { c.fillStyle = INK; c.fillRect(0, 0, W, H); frame(c, 6.5, 1.6, W, H); }
+ else { frame(c, 10.5, 1.7, W, H); frame(c, 14.6, .7, W, H); }
  let names = null;
  const walk = (el, ink) => {
   const b = el.getBoundingClientRect(), x = b.left - o.left, y = b.top - o.top, w = b.width, h = b.height, kind = el.dataset.print;
@@ -57,6 +58,7 @@ export function print(sheet, cv, k) {
   }
   if (el.classList.contains('side')) { c.fillStyle = FOIL; line(c, x, y, w, 1.5); line(c, x, y + h - 1.5, w, 1.5); }
   if (el.tagName === 'HEADER') { c.fillStyle = FOIL; line(c, 20, y + h + 2, W - 40, 1.3); }
+  if (el.classList.contains('quiet')) { c.strokeStyle = FOIL; c.lineWidth = 1.5; c.strokeRect(x + .75, y + .75, w - 1.5, h - 1.5); }
   if (el.classList.contains('label')) {   // a solid plum panel, foil edge, the words left as bare paper
    c.fillStyle = INK; c.fillRect(x, y, w, h);
    const i = el.classList.contains('copy') ? 2.5 : 3.5; c.strokeStyle = FOIL; c.lineWidth = 1.3; c.strokeRect(x + i, y + i, w - 2 * i, h - 2 * i); ink = BARE;
@@ -68,7 +70,7 @@ export function print(sheet, cv, k) {
    }
   }
  };
- walk(sheet, INK); sheet.style.transform = keep;
+ walk(sheet, plate ? BARE : INK); sheet.style.transform = keep;
  return names;
 }
 

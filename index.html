@@ -33,14 +33,11 @@
 
 <div id="begin"><div class="bism" role="img" aria-label="Bismillah ir-Rahman ir-Rahim"></div></div>
 
-<button id="open" type="button" hidden aria-label="Open the invitation from Mohammad Ali and Nur Shafeeqah"></button>
-<p id="hint" hidden>Tap the seal to open</p>
-
-<nav id="tabs" aria-label="Invitations" hidden>
- <a href="#ceremony">Ceremony, in person, 2pm</a>
- <a href="#livestream">Livestream, watch online</a>
- <a href="#dinner">Dinner, Grenoble, 8pm</a>
- <a href="#gifts">Wedding Gifts, our details</a>
+<nav id="tabs" aria-label="Invitations">
+ <a class="plate" href="#ceremony"><b>Ceremony</b> <span>In person, 2pm</span></a>
+ <a class="plate" href="#livestream"><b>Livestream</b> <span>Watch online</span></a>
+ <a class="plate" href="#dinner"><b>Dinner</b> <span>Grenoble, 8pm</span></a>
+ <a class="plate" href="#gifts"><b>Wedding Gifts</b> <span>Our details</span></a>
 </nav>
 
 <main>
@@ -50,12 +47,12 @@
   <div class="hoops" data-print="hoops"><h1 data-print="names" tabindex="-1"><span>Mohammad Ali</span> <span>&amp;</span> <span>Nur Shafeeqah</span></h1></div>
   <p class="when">Saturday 23 January 2027</p>
   <p class="fine" data-count></p>
-  <button class="turn" type="button" data-turn>Please turn over</button>
+  <button class="quiet" type="button" data-turn>Read our welcome</button>
  </section>
 
  <section class="sheet" id="s-back" aria-label="A note from us">
   <p class="note">Welcome, and thank you for being part of our story. With gratitude to Allah and with our families’ blessings, we are so happy to begin our married life surrounded by the people we love, near and far.</p>
-  <button class="turn" type="button" data-turn>Please turn over</button>
+  <button class="quiet" type="button" data-turn>Back to the invitation</button>
  </section>
 
  <section class="sheet card" id="s-ceremony" aria-label="Ceremony">
@@ -64,7 +61,7 @@
   <div class="date"><span class="side">Saturday</span><span class="mid"><small>January</small><b>23</b><small>2027</small></span><span class="side">At 2pm</span></div>
   <p class="place"><b>Château de la Rochette</b>127 Boulevard Paul Langevin<br>38600 Fontaine, France</p>
   <a class="label" href="https://www.google.com/maps/search/?api=1&amp;query=Chateau+de+la+Rochette+127+Boulevard+Paul+Langevin+38600+Fontaine+France" target="_blank" rel="noopener">Open in Google Maps</a>
-  <a class="back" href="#">Back to the invitation</a>
+  <a class="quiet" href="#">Back to the invitation</a>
  </section>
 
  <section class="sheet card" id="s-livestream" aria-label="Livestream">
@@ -74,7 +71,7 @@
   <ul class="zones"><li data-print="press"><b>2pm</b>France</li><li data-print="press"><b>3pm</b>Lebanon</li><li data-print="press"><b>4pm</b>Saudi Arabia</li><li data-print="press"><b>9pm</b>Singapore</li></ul>
   <a class="label" href="https://meet.google.com/wsx-tvda-jwb" target="_blank" rel="noopener">Join the wedding</a>
   <p class="fine">Please join a few minutes early.</p>
-  <a class="back" href="#">Back to the invitation</a>
+  <a class="quiet" href="#">Back to the invitation</a>
  </section>
 
  <section class="sheet card" id="s-dinner" aria-label="Dinner">
@@ -84,7 +81,7 @@
   <p class="place"><b>Restaurant Bayrout</b>10 rue Marcel Porte<br>38100 Grenoble, France</p>
   <p class="rsvp">RSVP: <a href="tel:+33746520419">+33 7 46 52 04 19</a></p>
   <a class="label" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Bayrout+10+rue+Marcel+Porte+38100+Grenoble" target="_blank" rel="noopener">Open in Google Maps</a>
-  <a class="back" href="#">Back to the invitation</a>
+  <a class="quiet" href="#">Back to the invitation</a>
  </section>
 
  <section class="sheet card" id="s-gifts" aria-label="Wedding Gifts">
@@ -92,11 +89,11 @@
   <p class="note">Your presence on our special day is the greatest gift of all. For those who have kindly asked, should you wish to send a gift, our details are here.</p>
   <ul class="acc">
    <li data-print="press"><span class="where">Lebanon, Whish Money</span><span class="val">+961 71 309 813</span><button class="label copy" data-v="+96171309813" type="button" aria-label="Copy the Whish Money number">Copy</button></li>
-   <li data-print="press"><span class="where">Europe, IBAN (Revolut)</span><span class="val iban">FR76 2823 3000 0192 9473 6333 174</span><button class="label copy" data-v="FR7628233000019294736333174" type="button" aria-label="Copy the IBAN">Copy</button><span class="how">Joint account: M OKASHA &amp; N Binte Mohd Abdullah</span></li>
+   <li data-print="press"><span class="where">Europe, IBAN (Revolut)</span><span class="val iban">FR76 2823 3000 0192 <br>9473 6333 174</span><button class="label copy" data-v="FR7628233000019294736333174" type="button" aria-label="Copy the IBAN">Copy</button><span class="how">Joint account: <br>M OKASHA &amp; N Binte Mohd Abdullah</span></li>
    <li data-print="press"><span class="where">Singapore, PayNow</span><span class="val">+65 8278 8744</span><button class="label copy" data-v="+6582788744" type="button" aria-label="Copy the PayNow number">Copy</button></li>
   </ul>
   <p class="fine">Thank you for your kindness and your prayers.</p>
-  <a class="back" href="#">Back to the invitation</a>
+  <a class="quiet" href="#">Back to the invitation</a>
  </section>
 </main>
 <p id="say" role="status" class="hide"></p>

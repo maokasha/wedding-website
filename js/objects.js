@@ -18,6 +18,19 @@ export function card(front, back, opts = {}) {
  const o = new THREE.Group(); o.add(m); o.front = f.u; o.back = b.u; return o;
 }
 
+/** a thick plate with softened edges that can be pressed */
+export const PT = .30;
+export function plaque(print) {
+ const f = paper({ print, size: [1, 1], grain: .8 }), m = new THREE.Mesh(new THREE.BufferGeometry(), f), o = new THREE.Group(); m.castShadow = m.receiveShadow = true; o.add(m); o.front = f.u;
+ o.fit = (w, h) => {
+  const b = .055, r = .16, x = w / 2 - b, y = h / 2 - b, s = new THREE.Shape(); s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
+  const g = new THREE.ExtrudeGeometry(s, { depth: PT - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 6 }); g.translate(0, 0, b);
+  const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5);
+  m.geometry.dispose(); m.geometry = g; f.u.uSize.value.set(w, h); o.w = w; o.h = h;
+ };
+ return o;
+}
+
 function panel(points, z, mat, r = 0) {
  const s = new THREE.Shape(); points.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); s.closePath();
  const g = new THREE.ExtrudeGeometry(s, { depth: .03, bevelEnabled: true, bevelThickness: .012, bevelSize: .014, bevelSegments: 2, curveSegments: 12 });
@@ -91,13 +104,15 @@ export function table(tex) {
  const m = new THREE.Mesh(g, linen(tex)); m.receiveShadow = true; return m;
 }
 
-/** loose petals that drift down once and stay where they land */
-export function petals(n) {
+/** loose petals that drift down once and stay where they land. */
+export function petals(n, tints) {
  const nu = 6, nv = 9, pos = [], col = [], idx = [], a = new THREE.Color('#8f62d2'), b = new THREE.Color('#dcc2f6'), c = new THREE.Color();
  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const v = j / nv, u = i / nu * 2 - 1, w = .52 * (1 - (1 - v) ** 2.2 * .8) * Math.sqrt(1 - Math.max(0, (v - .5) / .5) ** 2.3 * .97); pos.push(u * w, v * 1.25 - .6, .34 * (u * w) ** 2 + .3 * (v - .45) ** 2 + .03 * Math.sin(u * 5 + v * 4)); c.copy(a).lerp(b, v ** .8); col.push(c.r, c.g, c.b); }
  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const q = j * (nu + 1) + i; idx.push(q, q + 1, q + nu + 1, q + 1, q + nu + 2, q + nu + 1); }
  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
  const uv = new Float32Array(pos.length / 3 * 2); for (let i = 0; i < uv.length / 2; i++) { uv[2 * i] = pos[3 * i] / 4; uv[2 * i + 1] = pos[3 * i + 1] / 4; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
  const mat = paper({ stock: '#ffffff', size: [4, 4], side: THREE.DoubleSide, grain: .4 }); mat.vertexColors = true; mat.roughness = .7;
- const m = new THREE.InstancedMesh(g, mat, n); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.visible = false; return m;
+ const o = new THREE.Group(), mats = tints.map(c => { const t = mat.clone(); t.onBeforeCompile = mat.onBeforeCompile; t.color.set(c); return t; });
+ for (let i = 0; i < n; i++) { const p = new THREE.Mesh(g, mats[i % mats.length]); p.matrixAutoUpdate = false; p.castShadow = p.receiveShadow = true; o.add(p); }
+ o.count = n; o.visible = false; o.put = (i, m) => { o.children[i].matrix.copy(m); o.children[i].matrixWorldNeedsUpdate = true; }; return o;
 }
